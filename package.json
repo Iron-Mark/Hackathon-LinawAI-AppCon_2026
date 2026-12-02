@@ -49,6 +49,6 @@
   "overrides": {
     "@vitest/mocker": "^4.1.12",
     "postcss": "8.5.28",
-    "minimatch": "^11.0.5"
+    "minimatch": "^11.0.10"
   }
 }
