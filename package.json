@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "node extension/build.mjs && next build",
@@ -34,7 +37,7 @@
   "devDependencies": {
     "@next/eslint-plugin-next": "^15.5.28",
     "@tailwindcss/postcss": "^4.1.13",
-    "@types/node": "^22.18.1",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
     "eslint": "^10.11.0",
