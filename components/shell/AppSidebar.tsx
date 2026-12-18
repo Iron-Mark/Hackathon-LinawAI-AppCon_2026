@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, FileText, SlidersHorizontal } from "lucide-react";
@@ -80,9 +81,11 @@ export function AppSidebar() {
             onClick={closeMobileSheet}
             className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2.5 overflow-hidden rounded-lg px-2 outline-none transition-colors duration-200 ease-out hover:bg-paper-inset/80 focus-visible:ring-2 focus-visible:ring-sidebar-ring motion-reduce:transition-none group-data-[collapsible=icon]:size-11 group-data-[collapsible=icon]:flex-none group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
           >
-            <img
+            <Image
               src="/linaw-logo-transparent.png"
               alt="Linaw AI logo"
+              width={32}
+              height={32}
               className="size-8 shrink-0 object-contain"
             />
             <span className="whitespace-nowrap text-base font-semibold tracking-tight text-ink group-data-[collapsible=icon]:hidden">

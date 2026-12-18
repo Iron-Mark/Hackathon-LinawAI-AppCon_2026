@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Panel } from "../content/Panel";
 import { PANEL_CSS } from "../content/index";
@@ -11,6 +11,40 @@ import {
   type ExtensionPreferences,
 } from "../storage/preferences";
 
+/** Pending text may be a legacy bare string or a tagged { text, origin }. */
+function parsePending(value: unknown): { text: string; origin: string } {
+  if (typeof value === "string") return { text: value.trim(), origin: "" };
+  if (value && typeof value === "object") {
+    const rec = value as Record<string, unknown>;
+    return {
+      text: typeof rec.text === "string" ? rec.text.trim() : "",
+      origin: typeof rec.origin === "string" ? rec.origin : "",
+    };
+  }
+  return { text: "", origin: "" };
+}
+
+async function queryActiveTabOrigin(): Promise<string> {
+  try {
+    if (typeof chrome === "undefined" || !chrome.tabs?.query) return "";
+    const [tab] = await chrome.tabs.query({
+      active: true,
+      currentWindow: true,
+    });
+    if (tab?.url) {
+      try {
+        const parsed = new URL(tab.url).origin;
+        return parsed.startsWith("http") ? parsed : "";
+      } catch {
+        return "";
+      }
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
 function SidePanelApp() {
   const [origin, setOrigin] = useState<string>("");
   const [preferences, setPreferences] =
@@ -20,41 +54,7 @@ function SidePanelApp() {
   const [loading, setLoading] = useState(true);
   const loadGen = useRef(0);
 
-  /** Pending text may be a legacy bare string or a tagged { text, origin }. */
-  function parsePending(value: unknown): { text: string; origin: string } {
-    if (typeof value === "string") return { text: value.trim(), origin: "" };
-    if (value && typeof value === "object") {
-      const rec = value as Record<string, unknown>;
-      return {
-        text: typeof rec.text === "string" ? rec.text.trim() : "",
-        origin: typeof rec.origin === "string" ? rec.origin : "",
-      };
-    }
-    return { text: "", origin: "" };
-  }
-
-  async function queryActiveTabOrigin(): Promise<string> {
-    try {
-      if (typeof chrome === "undefined" || !chrome.tabs?.query) return "";
-      const [tab] = await chrome.tabs.query({
-        active: true,
-        currentWindow: true,
-      });
-      if (tab?.url) {
-        try {
-          const parsed = new URL(tab.url).origin;
-          return parsed.startsWith("http") ? parsed : "";
-        } catch {
-          return "";
-        }
-      }
-      return "";
-    } catch {
-      return "";
-    }
-  }
-
-  async function loadState() {
+  const loadState = useCallback(async () => {
     const gen = loadGen.current + 1;
     loadGen.current = gen;
     const currentOrigin = await queryActiveTabOrigin();
@@ -79,7 +79,7 @@ function SidePanelApp() {
       if (gen === loadGen.current) setSource("");
     }
     if (gen === loadGen.current) setLoading(false);
-  }
+  }, []);
 
   useEffect(() => {
     loadGen.current += 1;
@@ -146,7 +146,7 @@ function SidePanelApp() {
         // Ignore cleanup failure.
       }
     };
-  }, []);
+  }, [loadState]);
 
   async function handleToggleSite() {
     if (!origin) return;

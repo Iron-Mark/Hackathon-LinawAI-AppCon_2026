@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { OpenLinawButton } from "./OpenLinawButton";
@@ -21,9 +22,11 @@ export function Navbar() {
           href="#top"
           className="font-reading inline-flex min-h-11 shrink-0 items-center gap-2.5 text-xl font-semibold tracking-tight text-ink focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
-          <img
+          <Image
             src="/linaw-logo-transparent.png"
             alt="Linaw AI logo"
+            width={32}
+            height={32}
             className="h-8 w-8 rounded-md object-contain"
           />
           <span>Linaw AI</span>
