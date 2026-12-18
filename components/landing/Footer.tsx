@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ASK_AI_GROUP_LABEL, askAiLinks } from "./ask-ai";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -50,7 +51,7 @@ export function Footer() {
                       aria-label={link.accessibleName}
                       className="inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-md transition-opacity duration-200 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:opacity-70 motion-reduce:transition-none"
                     >
-                      <img
+                      <Image
                         src={link.lightSrc}
                         alt=""
                         width={32}
@@ -59,7 +60,7 @@ export function Footer() {
                         aria-hidden="true"
                         className="size-8 object-contain dark:hidden"
                       />
-                      <img
+                      <Image
                         src={link.darkSrc}
                         alt=""
                         width={32}

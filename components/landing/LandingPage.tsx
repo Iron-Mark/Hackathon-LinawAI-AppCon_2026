@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { HowItWorks } from "./HowItWorks";
@@ -36,9 +37,11 @@ export function LandingPage() {
   return (
     <div className="landing-shell relative min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-paper text-ink">
       <LandingJsonLd />
-      <img
+      <Image
         src="/sunray.png"
         alt=""
+        width={672}
+        height={672}
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-[-2rem] z-0 h-[42rem] w-[42rem] -translate-x-1/2 object-contain opacity-[0.2] blur-[0.5px] contrast-125 saturate-125"
         style={{
