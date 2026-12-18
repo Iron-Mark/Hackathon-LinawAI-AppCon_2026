@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 type SunMarkProps = {
@@ -9,9 +10,11 @@ type SunMarkProps = {
  */
 export function SunMark({ className }: SunMarkProps) {
   return (
-    <img
+    <Image
       src="/sunray.png"
       alt=""
+      width={672}
+      height={672}
       aria-hidden="true"
       className={cn(
         "select-none object-contain opacity-100 contrast-125 saturate-125",
