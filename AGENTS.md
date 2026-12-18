@@ -16,7 +16,7 @@ No AI attribution (every coding agent): commits, PRs, docs, and code comments mu
 
 ## Stack & Key Commands
 
-- **Stack**: Next.js 15 (`^15.5.29`), React 19, Tailwind CSS v4, TypeScript, Zod 4, Vitest 4, and MV3 extension (`extension/`).
+- **Stack**: Next.js 16 (`^16.5.3`), React 19, Tailwind CSS v4, TypeScript, Zod 4, Vitest 4, and MV3 extension (`extension/`).
 - `npm run dev` — start Next.js dev server
 - `npm run lint` — run ESLint across app, evals, extension, hooks, and lib
 - `npm run typecheck` — run `tsc --noEmit`
@@ -24,4 +24,4 @@ No AI attribution (every coding agent): commits, PRs, docs, and code comments mu
 - `npm run build` — build extension bundle (`node extension/build.mjs`) + Next.js production build
 - `CLAUDE.md` is a compatibility pointer to this file and [`docs/AGENTS.md`](docs/AGENTS.md).
 
-Last verified: 2026-11-23.
+Last verified: 2026-12-18.

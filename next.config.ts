@@ -16,8 +16,11 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
+  turbopack: {
+    resolveAlias: {
+      // VITS's browser bundle includes a Node-only fallback branch.
+      fs: false,
+    },
   },
   reactStrictMode: true,
   async headers() {

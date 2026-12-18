@@ -15,12 +15,12 @@ Versions from `package.json` / `nli-service/requirements.txt`. Nothing else is a
 | --- | --- |
 | Language | TypeScript 5.9, `strict`, target ES2017 |
 | UI runtime | React 19.1, React DOM 19.1 |
-| Framework | Next.js 15.5 App Router (`app/`). `next/font/google` (Lora, Raleway). `next/link`, `next/navigation`, `next/dynamic` |
-| Node | 22 (CI `actions/setup-node`). `@types/node` 22 |
+| Framework | Next.js 16.5 App Router (`app/`); request interception in `proxy.ts`. `next/font/google` (Lora, Raleway). `next/link`, `next/navigation`, `next/dynamic` |
+| Node | 26 (CI `actions/setup-node`). `@types/node` 26 |
 | CSS | Tailwind CSS 4.1, `@tailwindcss/postcss` 4.1, PostCSS 8.5.28 (override), `tw-animate-css` 1.4 |
 | UI kit | shadcn (`components.json` radix-nova): button, input, textarea, dialog, sheet, sidebar, table, toggle, toggle-group, tooltip, separator, skeleton. `radix-ui` 1.6.7, `class-variance-authority` 0.7.1, `clsx` 2.1.1, `tailwind-merge` 3.7.0, `lucide-react` 0.544. `cn` npm package is in `package.json` but unused (`lib/utils.ts` is `clsx` + `tailwind-merge`) |
 | Schemas | Zod 4.1 (`lib/domain`, evals, model parse) |
-| PDF | `pdfjs-dist` 5.4, worker in the browser, no upload |
+| PDF | `pdfjs-dist` 6.3, worker in the browser, no upload |
 | Listen | Linaw voice `en_US-hfc_female-medium` in the browser (`@diffusionstudio/vits-web`). If that play fails, the Web Speech API |
 | Intake | File drop / `<input type="file">` for `.txt` `.md` `.pdf` |
 | Share | `URL`, `btoa`/`atob` base64url |
