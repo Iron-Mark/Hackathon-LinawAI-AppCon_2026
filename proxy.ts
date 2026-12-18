@@ -6,7 +6,7 @@ import { supabasePublicKey, supabaseUrl } from "@/lib/supabase/env";
 /**
  * Refresh the Supabase cookie session. No-op when cloud auth is not configured.
  */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const url = supabaseUrl();
   const key = supabasePublicKey();
   if (!url || !key) return NextResponse.next();
