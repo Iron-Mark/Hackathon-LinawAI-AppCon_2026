@@ -1,5 +1,5 @@
 torch==2.14.0
-transformers==5.17.0
+transformers==5.27.1
 sentencepiece==0.2.2
 fastapi==0.142.2
 uvicorn[standard]==0.54.0
