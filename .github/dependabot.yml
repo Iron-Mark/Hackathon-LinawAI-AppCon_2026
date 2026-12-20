@@ -3,25 +3,34 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    target-branch: dev
+    target-branch: main
     schedule:
       interval: weekly
       day: monday
       time: "09:00"
       timezone: Asia/Manila
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 1
     versioning-strategy: increase-if-necessary
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: dev
+    target-branch: main
     schedule:
       interval: weekly
       day: monday
       time: "09:00"
       timezone: Asia/Manila
     open-pull-requests-limit: 5
-    allow:
+    ignore:
       - dependency-name: "*"
-        update-types:
-          - version-update:semver-patch
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: pip
+    directory: "/nli-service"
+    target-branch: main
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
