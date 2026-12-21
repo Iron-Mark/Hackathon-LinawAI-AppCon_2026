@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { OptionalAnalytics } from "@/components/analytics/OptionalAnalytics";
 import { Lora, Raleway } from "next/font/google";
@@ -71,6 +72,15 @@ export default function RootLayout({
         <div id="main-content">{children}</div>
         <Analytics />
         <OptionalAnalytics />
+        {process.env.VERCEL_ENV === "production" && (
+          <Script
+            defer
+            src="https://analytics.marksiazon.dev/script.js"
+            data-website-id="ac13150b-9e11-48cd-b715-df209b77297e"
+            data-domains="linawai.tech,www.linawai.tech"
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
